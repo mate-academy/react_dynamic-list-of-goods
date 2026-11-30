@@ -48,7 +48,7 @@ export class App extends React.Component<{}, State> {
           data-cy="all-button"
           onClick={this.handleLoadAll}
         >
-          Load all goods
+          Load ALL goods
         </button>
 
         <button
