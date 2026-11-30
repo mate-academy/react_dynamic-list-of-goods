@@ -21,7 +21,7 @@ export const App: React.FC = () => {
         data-cy="all-button"
         onClick={() => getAll().then(data => setGoods(data))}
       >
-        Load all goods
+        Load All goods
       </button>
 
       <button
