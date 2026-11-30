@@ -9,21 +9,35 @@ import { Good } from './types/Good';
 
 type State = {
   goods: Good[];
+  errorMessage: string;
 };
 
 export class App extends React.Component<{}, State> {
   state: State = {
-    goods: []
+    goods: [],
+    errorMessage: '',
   };
 
   loadGood = (loader: () => Promise<Good[]>) => {
-    loader().then(goods => {
-      this.setState(() => ({ goods }));
-    });
+    this.setState(() => ({ errorMessage: '' }));
+
+    loader()
+      .then(goods => {
+        this.setState(() => ({ goods }));
+      })
+      .catch(()=> {
+        this.setState(()=> ({errorMessage: 'Failing to load goods'}));
+      });
   };
 
+  handleLoadAll = () => this.loadGood(getAll);
+
+  handleLoadFirstFive = () => this.loadGood(get5First);
+
+  handleLoadRed = () => this.loadGood(getRed);
+
   render(): React.ReactNode {
-    const { goods } = this.state;
+    const { goods, errorMessage } = this.state;
 
     return (
       <div className="App">
@@ -32,7 +46,7 @@ export class App extends React.Component<{}, State> {
         <button
           type="button"
           data-cy="all-button"
-          onClick={() => this.loadGood(getAll)}
+          onClick={this.handleLoadAll}
         >
           Load all goods
         </button>
@@ -40,7 +54,7 @@ export class App extends React.Component<{}, State> {
         <button
           type="button"
           data-cy="first-five-button"
-          onClick={() => this.loadGood(get5First)}
+          onClick={this.handleLoadFirstFive}
         >
           Load 5 first goods
         </button>
@@ -48,10 +62,12 @@ export class App extends React.Component<{}, State> {
         <button
           type="button"
           data-cy="red-button"
-          onClick={()=> this.loadGood(getRed)}
+          onClick={this.handleLoadRed}
         >
           Load red goods
         </button>
+
+        {errorMessage && <p>{errorMessage}</p>}
 
         <GoodsList goods={goods} />
       </div>
