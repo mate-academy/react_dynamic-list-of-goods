@@ -1,7 +1,6 @@
 import React from 'react';
 import { Good } from './types/Good';
 
-
 type Props = {
   goods: Good[];
 };
@@ -17,4 +16,3 @@ const GoodsListComponent: React.FC<Props> = ({ goods }) => (
 );
 
 export const GoodsList = React.memo(GoodsListComponent);
-
