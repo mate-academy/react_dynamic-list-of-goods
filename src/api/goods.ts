@@ -8,6 +8,7 @@ export function getAll(): Promise<Good[]> {
     if (!response.ok) {
       throw new Error(`Failed to load goods: ${response.status}`);
     }
+
     return response.json();
   });
 }
