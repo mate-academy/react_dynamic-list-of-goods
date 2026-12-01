@@ -6,10 +6,22 @@ import { get5First, getAll, getRedGoods } from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const loadAll = () => getAll().then(setGoods);
-  const loadFiveFirst = () => get5First().then(setGoods);
-  const loadRed = () => getRedGoods().then(setGoods);
+  const loadAll = () =>
+    getAll()
+      .then(setGoods)
+      .catch(error => setErrorMessage(error.message));
+
+  const loadFiveFirst = () =>
+    get5First()
+      .then(setGoods)
+      .catch(error => setErrorMessage(error.message));
+
+  const loadRed = () =>
+    getRedGoods()
+      .then(setGoods)
+      .catch(error => setErrorMessage(error.message));
 
   return (
     <div className="App">
@@ -28,6 +40,7 @@ export const App: React.FC = () => {
       </button>
 
       <GoodsList goods={goods} />
+      <p>{errorMessage}</p>
     </div>
   );
 };
