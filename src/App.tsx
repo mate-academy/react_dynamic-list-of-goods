@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import './App.scss';
 import { GoodsList } from './GoodsList';
 import { getAll, get5First, getRed } from './api/goods';
@@ -6,16 +6,27 @@ import { Good } from './types/Good';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [errorMessage, setErrorMessage] = useState('');
+
   const handleLoadAll = () => {
-    getAll().then(setGoods);
+    setErrorMessage('');
+    getAll()
+      .then(setGoods)
+      .catch(() => setErrorMessage('Failed to load goods'));
   };
 
   const handleLoad5First = () => {
-    get5First().then(setGoods);
+    setErrorMessage('');
+    get5First()
+      .then(setGoods)
+      .catch(() => setErrorMessage('Failed to load goods'));
   };
 
   const handleLoadRed = () => {
-    getRed().then(setGoods);
+    setErrorMessage('');
+    getRed()
+      .then(setGoods)
+      .catch(() => setErrorMessage('Failed to load goods'));
   };
 
   return (
@@ -37,6 +48,8 @@ export const App: React.FC = () => {
       <button type="button" data-cy="red-button" onClick={handleLoadRed}>
         Load red goods
       </button>
+
+      {errorMessage && <p>{errorMessage}</p>}
 
       <GoodsList goods={goods} />
     </div>
