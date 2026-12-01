@@ -34,7 +34,7 @@ export const App: React.FC = () => {
       <h1>Dynamic list of Goods</h1>
 
       <button type="button" data-cy="all-button" onClick={handleLoadAll}>
-        Load all goods
+        Load All goods
       </button>
 
       <button
