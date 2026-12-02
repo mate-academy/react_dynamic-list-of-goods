@@ -1,27 +1,71 @@
 import React from 'react';
 import './App.scss';
+
+import { Good } from './types/Good';
+
 import { GoodsList } from './GoodsList';
 
-// import { getAll, get5First, getRed } from './api/goods';
-// or
-// import * as goodsAPI from './api/goods';
+import { getAll, get5First, getRedGoods } from './api/goods';
 
-export const App: React.FC = () => (
-  <div className="App">
-    <h1>Dynamic list of Goods</h1>
+export const App: React.FC = () => {
+  const [goods, setGoods] = React.useState<Good[]>([]);
+  const [error, setError] = React.useState<string>('');
 
-    <button type="button" data-cy="all-button">
-      Load all goods
-    </button>
+  const loadAllGoods = async () => {
+    setError('');
+    try {
+      const allGoods = await getAll();
 
-    <button type="button" data-cy="first-five-button">
-      Load 5 first goods
-    </button>
+      setGoods(allGoods);
+    } catch (_error) {
+      setError('Failed to load goods. Please try again later.');
+    }
+  };
 
-    <button type="button" data-cy="red-button">
-      Load red goods
-    </button>
+  const loadFirstFiveGoods = async () => {
+    setError('');
+    try {
+      const firstFiveGoods = await get5First();
 
-    <GoodsList goods={[]} />
-  </div>
-);
+      setGoods(firstFiveGoods);
+    } catch (_error) {
+      setError('Failed to load goods. Please try again later.');
+    }
+  };
+
+  const loadRedGoods = async () => {
+    setError('');
+    try {
+      const redGoods = await getRedGoods();
+
+      setGoods(redGoods);
+    } catch (_error) {
+      setError('Failed to load goods. Please try again later.');
+    }
+  };
+
+  return (
+    <div className="App">
+      <h1>Dynamic list of Goods</h1>
+
+      <button type="button" data-cy="all-button" onClick={loadAllGoods}>
+        Load All goods
+      </button>
+
+      <button
+        type="button"
+        data-cy="first-five-button"
+        onClick={loadFirstFiveGoods}
+      >
+        Load 5 first goods
+      </button>
+
+      <button type="button" data-cy="red-button" onClick={loadRedGoods}>
+        Load red goods
+      </button>
+
+      <GoodsList goods={goods} />
+      <div className="error-message">{error}</div>
+    </div>
+  );
+};
