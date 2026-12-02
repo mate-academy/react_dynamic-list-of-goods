@@ -9,29 +9,39 @@ import { getAll, get5First, getRedGoods } from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = React.useState<Good[]>([]);
+  const [error, setError] = React.useState<string>('');
 
   const loadAllGoods = async () => {
+    setError('');
     try {
       const allGoods = await getAll();
 
       setGoods(allGoods);
-    } catch (error) {}
+    } catch (_error) {
+      setError('Failed to load goods. Please try again later.');
+    }
   };
 
   const loadFirstFiveGoods = async () => {
+    setError('');
     try {
       const firstFiveGoods = await get5First();
 
       setGoods(firstFiveGoods);
-    } catch (error) {}
+    } catch (_error) {
+      setError('Failed to load goods. Please try again later.');
+    }
   };
 
   const loadRedGoods = async () => {
+    setError('');
     try {
       const redGoods = await getRedGoods();
 
       setGoods(redGoods);
-    } catch (error) {}
+    } catch (_error) {
+      setError('Failed to load goods. Please try again later.');
+    }
   };
 
   return (
@@ -39,7 +49,7 @@ export const App: React.FC = () => {
       <h1>Dynamic list of Goods</h1>
 
       <button type="button" data-cy="all-button" onClick={loadAllGoods}>
-        Load all goods
+        Load All goods
       </button>
 
       <button
@@ -55,6 +65,7 @@ export const App: React.FC = () => {
       </button>
 
       <GoodsList goods={goods} />
+      <div className="error-message">{error}</div>
     </div>
   );
 };
