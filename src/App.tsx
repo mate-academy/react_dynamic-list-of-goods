@@ -9,6 +9,7 @@ import { Good } from './types/Good';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [error, setError] = useState('');
 
   return (
     <div className="App">
@@ -18,17 +19,29 @@ export const App: React.FC = () => {
         type="button"
         data-cy="all-button"
         onClick={() => {
-          goodsAPI.getAll().then(element => setGoods(element));
+          setError('');
+          goodsAPI
+            .getAll()
+            .then(element => setGoods(element))
+            .catch(err => {
+              setError(err.message);
+            });
         }}
       >
-        Load All Goods
+        Load All goods
       </button>
 
       <button
         type="button"
         data-cy="first-five-button"
         onClick={() => {
-          goodsAPI.get5First().then(element => setGoods(element));
+          setError('');
+          goodsAPI
+            .get5First()
+            .then(element => setGoods(element))
+            .catch(err => {
+              setError(err.message);
+            });
         }}
       >
         Load 5 first goods
@@ -38,11 +51,19 @@ export const App: React.FC = () => {
         type="button"
         data-cy="red-button"
         onClick={() => {
-          goodsAPI.getRedGoods().then(element => setGoods(element));
+          setError('');
+          goodsAPI
+            .getRedGoods()
+            .then(element => setGoods(element))
+            .catch(err => {
+              setError(err.message);
+            });
         }}
       >
         Load red goods
       </button>
+
+      {error && <p>{error}</p>}
 
       <MemoizedGoodsList goods={goods} />
     </div>
