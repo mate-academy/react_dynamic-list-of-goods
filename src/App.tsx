@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './App.scss';
-import { GoodsList } from './GoodsList';
+import { MemoizedGoodsList } from './GoodsList';
 
 // import { getAll, get5First, getRed } from './api/goods';
 // or
@@ -21,7 +21,7 @@ export const App: React.FC = () => {
           goodsAPI.getAll().then(element => setGoods(element));
         }}
       >
-        Load all goods
+        Load All Goods
       </button>
 
       <button
@@ -44,7 +44,7 @@ export const App: React.FC = () => {
         Load red goods
       </button>
 
-      <GoodsList goods={goods} />
+      <MemoizedGoodsList goods={goods} />
     </div>
   );
 };
