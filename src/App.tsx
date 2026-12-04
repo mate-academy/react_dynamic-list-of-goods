@@ -8,6 +8,7 @@ import { getAll, get5First, getRedGoods } from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [errorMessage, setErrorMessage] = useState('');
 
   return (
     <div className="App">
@@ -17,17 +18,27 @@ export const App: React.FC = () => {
         type="button"
         data-cy="all-button"
         onClick={() => {
-          getAll().then(setGoods);
+          setErrorMessage('');
+          getAll()
+            .then(setGoods)
+            .catch(() => {
+              setErrorMessage('Failed to load goods');
+            });
         }}
       >
-        Load all goods
+        Load All goods
       </button>
 
       <button
         type="button"
         data-cy="first-five-button"
         onClick={() => {
-          get5First().then(setGoods);
+          setErrorMessage('');
+          get5First()
+            .then(setGoods)
+            .catch(() => {
+              setErrorMessage('Failed to load goods');
+            });
         }}
       >
         Load 5 first goods
@@ -37,12 +48,17 @@ export const App: React.FC = () => {
         type="button"
         data-cy="red-button"
         onClick={() => {
-          getRedGoods().then(setGoods);
+          setErrorMessage('');
+          getRedGoods()
+            .then(setGoods)
+            .catch(() => {
+              setErrorMessage('Failed to load goods');
+            });
         }}
       >
         Load red goods
       </button>
-
+      {errorMessage && <p role="alert">{errorMessage}</p>}
       <GoodsList goods={goods} />
     </div>
   );
