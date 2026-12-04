@@ -4,19 +4,21 @@ import { GoodsList } from './GoodsList';
 import { getAll, get5First, getRedGoods } from './api/goods';
 import { Good } from './types/Good';
 
-export const App: React.FC = () => {
+export const App: React.FC = React.memo(() => {
   const [goods, setGoods] = useState<Good[]>([]);
 
+  const handleError = () => {};
+
   const loadAllGoods = () => {
-    getAll().then(setGoods);
+    getAll().then(setGoods).catch(handleError);
   };
 
   const loadFirstFive = () => {
-    get5First().then(setGoods);
+    get5First().then(setGoods).catch(handleError);
   };
 
   const loadRedGoods = () => {
-    getRedGoods().then(setGoods);
+    getRedGoods().then(setGoods).catch(handleError);
   };
 
   return (
@@ -38,4 +40,6 @@ export const App: React.FC = () => {
       <GoodsList goods={goods} />
     </div>
   );
-};
+});
+
+App.displayName = 'App';
