@@ -4,13 +4,17 @@ import { Good } from '../types/Good';
 const API_URL = `https://mate-academy.github.io/react_dynamic-list-of-goods/goods.json`;
 
 export function getAll(): Promise<Good[]> {
-  return fetch(API_URL).then(response => {
-    if (!response.ok) {
-      throw new Error('Failed to fetch goods');
-    }
+  return fetch(API_URL)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to load goods from server');
+      }
 
-    return response.json();
-  });
+      return response.json();
+    })
+    .catch(() => {
+      throw new Error('Something went wrong while loading goods');
+    });
 }
 
 export const get5First = (): Promise<Good[]> => {

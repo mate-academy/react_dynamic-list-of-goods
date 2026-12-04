@@ -6,18 +6,27 @@ import { Good } from './types/Good';
 
 export const App: React.FC = React.memo(() => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [error, setError] = useState('');
 
-  const handleError = () => {};
+  const handleError = (err: Error) => {
+    setError(err.message);
+  };
 
   const loadAllGoods = () => {
+    setError('');
+
     getAll().then(setGoods).catch(handleError);
   };
 
   const loadFirstFive = () => {
+    setError('');
+
     get5First().then(setGoods).catch(handleError);
   };
 
   const loadRedGoods = () => {
+    setError('');
+
     getRedGoods().then(setGoods).catch(handleError);
   };
 
@@ -36,6 +45,8 @@ export const App: React.FC = React.memo(() => {
       <button type="button" data-cy="red-button" onClick={loadRedGoods}>
         Load red goods
       </button>
+
+      {error && <p role="alert">{error}</p>}
 
       <GoodsList goods={goods} />
     </div>
