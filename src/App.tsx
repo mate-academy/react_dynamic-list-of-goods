@@ -6,17 +6,28 @@ import { getAll, get5First, getRedGoods } from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const loadGoods = (loader: () => Promise<Good[]>) => {
+    setErrorMessage('');
+
+    loader()
+      .then(setGoods)
+      .catch(() => {
+        setErrorMessage('Failed to load goods. Please try again.');
+      });
+  };
 
   const handleLoadAll = () => {
-    getAll().then(setGoods);
+    loadGoods(getAll);
   };
 
   const handleLoadFirstFive = () => {
-    get5First().then(setGoods);
+    loadGoods(get5First);
   };
 
   const handleLoadRed = () => {
-    getRedGoods().then(setGoods);
+    loadGoods(getRedGoods);
   };
 
   return (
@@ -38,6 +49,8 @@ export const App: React.FC = () => {
       <button type="button" data-cy="red-button" onClick={handleLoadRed}>
         Load red goods
       </button>
+
+      {errorMessage && <p>{errorMessage}</p>}
 
       <GoodsList goods={goods} />
     </div>
