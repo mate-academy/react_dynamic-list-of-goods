@@ -4,8 +4,18 @@ import { GoodsList } from './GoodsList';
 import { getAll, get5First, getRedGoods } from './api/goods';
 import { Good } from './types/Good';
 
+type LoadGoods = (request: () => Promise<Good[]>) => void;
+
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+
+  const loadGoods: LoadGoods = (request) => {
+    request()
+      .then(setGoods)
+      .catch(() => {
+        alert('Failed to load goods. Please try again.');
+      })
+  }
 
   return (
     <div className="App">
@@ -15,17 +25,17 @@ export const App: React.FC = () => {
         type="button"
         data-cy="all-button"
         onClick={() => {
-          getAll().then(setGoods);
+          loadGoods(getAll)
         }}
       >
-        Load all goods
+        Load All goods
       </button>
 
       <button
         type="button"
         data-cy="first-five-button"
         onClick={() => {
-          get5First().then(setGoods);
+          loadGoods(get5First)
         }}
       >
         Load 5 first goods
@@ -35,7 +45,7 @@ export const App: React.FC = () => {
         type="button"
         data-cy="red-button"
         onClick={() => {
-          getRedGoods().then(setGoods);
+          loadGoods(getRedGoods)
         }}
       >
         Load red goods
