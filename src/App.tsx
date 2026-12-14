@@ -9,7 +9,7 @@ import { getAll, get5First, getRedGoods } from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
-  const load = (request: () => Promise<Good[]>) {
+  const load = (request: () => Promise<Good[]>) => {
     request().then(setGoods).catch(() => setGoods([]));
   }
 
@@ -36,7 +36,7 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="red-button"
-        onClick={() =>  load(getRedGoods)}
+        onClick={() => load(getRedGoods)}
       >
         Load red goods
       </button>
