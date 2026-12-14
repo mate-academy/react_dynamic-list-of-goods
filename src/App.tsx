@@ -5,7 +5,7 @@ import { Good } from './types/Good';
 
 import { getAll, get5First, getRedGoods } from './api/goods';
 // or
- //import * as goodsAPI from './api/goods';
+//import * as goodsAPI from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
@@ -17,23 +17,23 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="all-button"
-        onClick={() => getAll().then(setGoods)}
+        onClick={() => getAll().then(setGoods).catch(console.error)}
       >
         Load all goods
       </button>
 
       <button
-      type="button"
-      data-cy="first-five-button"
-      onClick={() => get5First().then(setGoods)}
+        type="button"
+        data-cy="first-five-button"
+        onClick={() => get5First().then(setGoods).catch(console.error)}
       >
         Load 5 first goods
       </button>
 
       <button
-      type="button"
-      data-cy="red-button"
-      onClick={() => getRedGoods().then(setGoods)}
+        type="button"
+        data-cy="red-button"
+        onClick={() => getRedGoods().then(setGoods).catch(console.error)}
       >
         Load red goods
       </button>
