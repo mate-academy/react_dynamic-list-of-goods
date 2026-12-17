@@ -7,7 +7,6 @@ import { Good } from './types/Good';
 // or
 // import * as goodsAPI from './api/goods';
 
-
 export const App: React.FC = () => {
   const [goods, setGoods] = React.useState<Good[]>([]);
 
