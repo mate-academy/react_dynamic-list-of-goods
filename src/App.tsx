@@ -1,11 +1,24 @@
 import './App.scss';
-import { GoodsList } from './GoodsList';
+import GoodsList from './GoodsList';
 import type { Good } from './types/Good';
 import { useState } from 'react';
 import { getAll, get5First, getRedGoods } from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [isError, setIsError] = useState(false);
+
+  function getGoods(loadFn: () => Promise<Good[]>) {
+    setIsError(false);
+
+    return loadFn()
+      .then(items => {
+        setGoods(items);
+      })
+      .catch(() => {
+        setIsError(true);
+      });
+  }
 
   return (
     <div className="App">
@@ -14,11 +27,7 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="all-button"
-        onClick={() => {
-          getAll()
-            .then(setGoods)
-            .catch(error => error);
-        }}
+        onClick={() => getGoods(getAll)}
       >
         Load all goods
       </button>
@@ -26,11 +35,7 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="first-five-button"
-        onClick={() => {
-          get5First()
-            .then(setGoods)
-            .catch(error => error);
-        }}
+        onClick={() => getGoods(get5First)}
       >
         Load 5 first goods
       </button>
@@ -38,16 +43,18 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="red-button"
-        onClick={() => {
-          getRedGoods()
-            .then(setGoods)
-            .catch(error => error);
-        }}
+        onClick={() => getGoods(getRedGoods)}
       >
         Load red goods
       </button>
 
-      <GoodsList goods={goods} />
+      {isError ? (
+        <div className="notification is-danger">
+          Sorry, something went wrong!
+        </div>
+      ) : (
+        <GoodsList goods={goods} />
+      )}
     </div>
   );
 };
