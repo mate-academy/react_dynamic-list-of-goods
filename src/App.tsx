@@ -28,7 +28,12 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="first-five-button"
-        onClick={() => get5First().then(setGoods)}
+        onClick={() =>
+          get5First()
+            .then(setGoods)
+            // eslint-disable-next-line no-console
+            .catch(error => console.error(error))
+        }
       >
         Load 5 first goods
       </button>
@@ -36,7 +41,12 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="red-button"
-        onClick={() => getRedGoods().then(setGoods)}
+        onClick={() =>
+          getRedGoods()
+            .then(setGoods)
+            // eslint-disable-next-line no-console
+            .catch(error => console.error(error))
+        }
       >
         Load red goods
       </button>
