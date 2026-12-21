@@ -15,7 +15,12 @@ export const App: React.FC = () => {
       <button
         type="button"
         data-cy="all-button"
-        onClick={() => getAll().then(setGoods)}
+        onClick={() =>
+          getAll()
+            .then(setGoods)
+            // eslint-disable-next-line no-console
+            .catch(error => console.error(error))
+        }
       >
         Load all goods
       </button>
@@ -39,4 +44,4 @@ export const App: React.FC = () => {
       <GoodsList goods={goods} />
     </div>
   );
-}
+};
