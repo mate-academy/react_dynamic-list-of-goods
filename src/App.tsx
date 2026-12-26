@@ -7,35 +7,23 @@ import { Good } from './types/Good';
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
 
-  const handleLoadAllGoods = () => {
-    getAll().then(setGoods);
-  };
-
-  const handleLoad5Goods = () => {
-    get5First().then(setGoods);
-  };
-
-  const handleLoadRedGoods = () => {
-    getRedGoods().then(setGoods);
+  const loadGoods = (request: () => Promise<Good[]>) => {
+    request().then(setGoods);
   };
 
   return (
     <div className="App">
       <h1>Dynamic list of Goods</h1>
 
-      <button type="button" data-cy="all-button" onClick={handleLoadAllGoods}>
+      <button type="button" data-cy="all-button" onClick={() => loadGoods(getAll)}>
         Load all goods
       </button>
 
-      <button
-        type="button"
-        data-cy="first-five-button"
-        onClick={handleLoad5Goods}
-      >
+      <button type="button" data-cy="first-five-button" onClick={() => loadGoods(get5First)}>
         Load 5 first goods
       </button>
 
-      <button type="button" data-cy="red-button" onClick={handleLoadRedGoods}>
+      <button type="button" data-cy="red-button" onClick={() => loadGoods(getRedGoods)}>
         Load red goods
       </button>
 
