@@ -12,18 +12,24 @@ export const App: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
   function getAllGoods() {
+    setErrorMessage('');
+
     getAll()
       .then(setGoods)
       .catch(() => setErrorMessage('Could not load goods'));
   }
 
   function get5FirstGoods() {
+    setErrorMessage('');
+
     get5First()
       .then(setGoods)
       .catch(() => setErrorMessage('Could not load goods'));
   }
 
   function getRedGoods() {
+    setErrorMessage('');
+
     getRed()
       .then(setGoods)
       .catch(() => setErrorMessage('Could not load goods'));
