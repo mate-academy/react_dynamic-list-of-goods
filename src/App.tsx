@@ -7,25 +7,45 @@ import { Good } from './types/Good';
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
 
+  const [errorMessage, setErrorMessage] = useState('');
+
   const loadGoods = (request: () => Promise<Good[]>) => {
-    request().then(setGoods);
+    setErrorMessage('');
+
+    request()
+      .then(setGoods)
+      .catch(() => setErrorMessage('Unable to load goods'));
   };
 
   return (
     <div className="App">
       <h1>Dynamic list of Goods</h1>
 
-      <button type="button" data-cy="all-button" onClick={() => loadGoods(getAll)}>
+      <button
+        type="button"
+        data-cy="all-button"
+        onClick={() => loadGoods(getAll)}
+      >
         Load all goods
       </button>
 
-      <button type="button" data-cy="first-five-button" onClick={() => loadGoods(get5First)}>
+      <button
+        type="button"
+        data-cy="first-five-button"
+        onClick={() => loadGoods(get5First)}
+      >
         Load 5 first goods
       </button>
 
-      <button type="button" data-cy="red-button" onClick={() => loadGoods(getRedGoods)}>
+      <button
+        type="button"
+        data-cy="red-button"
+        onClick={() => loadGoods(getRedGoods)}
+      >
         Load red goods
       </button>
+
+      {errorMessage && <p role="alert">{errorMessage}</p>}
 
       <GoodsList goods={goods} />
     </div>
