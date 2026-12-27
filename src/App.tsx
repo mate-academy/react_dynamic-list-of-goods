@@ -9,17 +9,24 @@ import { getAll, get5First, getRed } from './api/goods';
 
 export const App: React.FC = () => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [errorMessage, setErrorMessage] = useState('');
 
   function getAllGoods() {
-    getAll().then(setGoods);
+    getAll()
+      .then(setGoods)
+      .catch(() => setErrorMessage('Could not load goods'));
   }
 
   function get5FirstGoods() {
-    get5First().then(setGoods);
+    get5First()
+      .then(setGoods)
+      .catch(() => setErrorMessage('Could not load goods'));
   }
 
   function getRedGoods() {
-    getRed().then(setGoods);
+    getRed()
+      .then(setGoods)
+      .catch(() => setErrorMessage('Could not load goods'));
   }
 
   return (
@@ -43,6 +50,8 @@ export const App: React.FC = () => {
       </button>
 
       <GoodsList goods={goods} />
+
+      {errorMessage && <p role="alert">{errorMessage}</p>}
     </div>
   );
 };
