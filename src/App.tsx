@@ -1,27 +1,74 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import './App.scss';
 import { GoodsList } from './GoodsList';
+import { Good } from './types/Good';
+import { getAll, get5First, getRedGoods } from './api/goods';
 
-// import { getAll, get5First, getRed } from './api/goods';
-// or
-// import * as goodsAPI from './api/goods';
+export const App: React.FC = () => {
+  const [goods, setGoods] = useState<Good[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const requestIdRef = useRef(0);
 
-export const App: React.FC = () => (
-  <div className="App">
-    <h1>Dynamic list of Goods</h1>
+  const loadGoods = (loader: () => Promise<Good[]>) => {
+    const currentRequestId = ++requestIdRef.current;
 
-    <button type="button" data-cy="all-button">
-      Load all goods
-    </button>
+    setIsLoading(true);
+    setErrorMessage(null);
 
-    <button type="button" data-cy="first-five-button">
-      Load 5 first goods
-    </button>
+    loader()
+      .then(loadedGoods => {
+        if (currentRequestId === requestIdRef.current) {
+          setGoods(loadedGoods);
+        }
+      })
+      .catch((error: unknown) => {
+        if (currentRequestId === requestIdRef.current) {
+          const message =
+            error instanceof Error ? error.message : 'Unknown fetch error';
 
-    <button type="button" data-cy="red-button">
-      Load red goods
-    </button>
+          setErrorMessage(message);
+        }
+      })
+      .finally(() => {
+        if (currentRequestId === requestIdRef.current) {
+          setIsLoading(false);
+        }
+      });
+  };
 
-    <GoodsList goods={[]} />
-  </div>
-);
+  return (
+    <div className="App">
+      <h1>Dynamic list of Goods</h1>
+
+      <button
+        type="button"
+        data-cy="all-button"
+        onClick={() => loadGoods(getAll)}
+      >
+        Load all goods
+      </button>
+
+      <button
+        type="button"
+        data-cy="first-five-button"
+        onClick={() => loadGoods(get5First)}
+      >
+        Load 5 first goods
+      </button>
+
+      <button
+        type="button"
+        data-cy="red-button"
+        onClick={() => loadGoods(getRedGoods)}
+      >
+        Load red goods
+      </button>
+
+      {isLoading && <p>Loading...</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
+
+      <GoodsList goods={goods} />
+    </div>
+  );
+};
