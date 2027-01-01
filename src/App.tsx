@@ -10,6 +10,7 @@ import { Good } from "./types/Good";
 
 export const App: React.FC = React.memo(() => {
   const [goods, setGoods] = useState<Good[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   return (
     <div className="App">
@@ -22,9 +23,10 @@ export const App: React.FC = React.memo(() => {
           getAll()
             .then((loadedGoods) => {
               setGoods(loadedGoods);
+              setError(null);
             })
             .catch(() => {
-              // Handle the error
+              setError("Failed to load goods. Please try again.");
             });
         }}
       >
@@ -38,9 +40,10 @@ export const App: React.FC = React.memo(() => {
           get5First()
             .then((loadedGoods) => {
               setGoods(loadedGoods);
+              setError(null);
             })
             .catch(() => {
-              // Handle the error
+              setError("Failed to load goods. Please try again.");
             });
         }}
       >
@@ -54,15 +57,17 @@ export const App: React.FC = React.memo(() => {
           getRedGoods()
             .then((loadedGoods) => {
               setGoods(loadedGoods);
+              setError(null);
             })
             .catch(() => {
-              // Handle the error
+              setError("Failed to load goods. Please try again.");
             });
         }}
       >
         Load red goods
       </button>
 
+      {error && <p>{error}</p>}
       <GoodsList goods={goods} />
     </div>
   );
