@@ -8,8 +8,9 @@ import { Good } from "./types/Good";
 // or
 // import * as goodsAPI from './api/goods';
 
-export const App: React.FC = () => {
+export const App: React.FC = React.memo(() => {
   const [goods, setGoods] = useState<Good[]>([]);
+
   return (
     <div className="App">
       <h1>Dynamic list of Goods</h1>
@@ -18,9 +19,13 @@ export const App: React.FC = () => {
         type="button"
         data-cy="all-button"
         onClick={() => {
-          getAll().then((loadedGoods) => {
-            setGoods(loadedGoods);
-          });
+          getAll()
+            .then((loadedGoods) => {
+              setGoods(loadedGoods);
+            })
+            .catch(() => {
+              // Handle the error
+            });
         }}
       >
         Load all goods
@@ -30,9 +35,13 @@ export const App: React.FC = () => {
         type="button"
         data-cy="first-five-button"
         onClick={() => {
-          get5First().then((loadedGoods) => {
-            setGoods(loadedGoods);
-          });
+          get5First()
+            .then((loadedGoods) => {
+              setGoods(loadedGoods);
+            })
+            .catch(() => {
+              // Handle the error
+            });
         }}
       >
         Load 5 first goods
@@ -42,9 +51,13 @@ export const App: React.FC = () => {
         type="button"
         data-cy="red-button"
         onClick={() => {
-          getRedGoods().then((loadedGoods) => {
-            setGoods(loadedGoods);
-          });
+          getRedGoods()
+            .then((loadedGoods) => {
+              setGoods(loadedGoods);
+            })
+            .catch(() => {
+              // Handle the error
+            });
         }}
       >
         Load red goods
@@ -53,4 +66,5 @@ export const App: React.FC = () => {
       <GoodsList goods={goods} />
     </div>
   );
-};
+});
+App.displayName = "App";
